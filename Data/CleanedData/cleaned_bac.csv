@@ -1,0 +1,17 @@
+subject_id,alcohol_amount,bac,alcohol_unit,source_dataset
+1,5,0.1,beers,OpenIntro_BAC
+2,2,0.03,beers,OpenIntro_BAC
+3,9,0.19,beers,OpenIntro_BAC
+4,8,0.12,beers,OpenIntro_BAC
+5,3,0.04,beers,OpenIntro_BAC
+6,7,0.095,beers,OpenIntro_BAC
+7,3,0.07,beers,OpenIntro_BAC
+8,5,0.06,beers,OpenIntro_BAC
+9,3,0.02,beers,OpenIntro_BAC
+10,5,0.05,beers,OpenIntro_BAC
+11,4,0.07,beers,OpenIntro_BAC
+12,6,0.1,beers,OpenIntro_BAC
+13,5,0.085,beers,OpenIntro_BAC
+14,7,0.09,beers,OpenIntro_BAC
+15,1,0.01,beers,OpenIntro_BAC
+16,4,0.05,beers,OpenIntro_BAC

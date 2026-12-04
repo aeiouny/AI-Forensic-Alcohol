@@ -1,0 +1,14 @@
+# Raw datasets
+Data/RawData/
+
+# Trained machine learning models
+Models/
+*.pkl
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
