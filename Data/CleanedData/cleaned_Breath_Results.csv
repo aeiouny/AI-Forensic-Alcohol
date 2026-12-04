@@ -1,0 +1,25 @@
+subject_id,draeger_time,draeger_brac,pas_time,pas_brac,source_dataset
+Drinker 1,16:27,0.0,16:13,0.0,SCDABFS_Breath_Correlation
+Drinker 1,18:03,0.072,17:49,0.066,SCDABFS_Breath_Correlation
+Drinker 1,19:34,0.055,19:21,0.051,SCDABFS_Breath_Correlation
+Drinker 1,20:42,0.039,20:28,0.037,SCDABFS_Breath_Correlation
+Drinker 2,16:16,0.0,16:00,0.0,SCDABFS_Breath_Correlation
+Drinker 2,17:52,0.049,17:38,0.032,SCDABFS_Breath_Correlation
+Drinker 2,19:24,0.06,19:10,0.047,SCDABFS_Breath_Correlation
+Drinker 2,20:33,0.047,20:19,0.041,SCDABFS_Breath_Correlation
+Drinker 3,16:16,0.0,15:52,0.0,SCDABFS_Breath_Correlation
+Drinker 3,17:43,0.05,17:28,0.033,SCDABFS_Breath_Correlation
+Drinker 3,19:14,0.09,19:00,0.076,SCDABFS_Breath_Correlation
+Drinker 3,20:24,0.066,20:11,0.066,SCDABFS_Breath_Correlation
+Drinker 4,15:55,0.0,16:42,0.0,SCDABFS_Breath_Correlation
+Drinker 4,17:33,0.073,18:18,0.069,SCDABFS_Breath_Correlation
+Drinker 4,19:05,0.104,19:48,0.078,SCDABFS_Breath_Correlation
+Drinker 4,20:14,0.088,20:55,0.062,SCDABFS_Breath_Correlation
+Drinker 5,15:45,0.0,16:33,0.0,SCDABFS_Breath_Correlation
+Drinker 5,17:22,0.072,18:09,0.058,SCDABFS_Breath_Correlation
+Drinker 5,18:54,0.094,19:40,0.065,SCDABFS_Breath_Correlation
+Drinker 5,20:05,0.061,20:46,0.042,SCDABFS_Breath_Correlation
+Drinker 6,16:37,0.0,16:22,0.0,SCDABFS_Breath_Correlation
+Drinker 6,18:14,0.098,17:58,0.078,SCDABFS_Breath_Correlation
+Drinker 6,19:44,0.123,19:30,0.1,SCDABFS_Breath_Correlation
+Drinker 6,20:51,0.101,20:38,0.082,SCDABFS_Breath_Correlation
