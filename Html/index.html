@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAC Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    label { display: block; margin-top: 0.75rem; font-weight: 600; }
+    input, select, button { width: 100%; padding: 0.5rem; margin-top: 0.25rem; box-sizing: border-box; }
+    button { margin-top: 1.25rem; cursor: pointer; font-weight: 600; }
+    .result { margin-top: 1.25rem; padding: 1rem; background: #f4f6f8; border-radius: 6px; }
+    .status { margin-top: 0.5rem; font-size: 0.9rem; color: #444; }
+  </style>
+</head>
+<body>
+  <h1>BAC Estimator</h1>
+
+  <form id="bac-form">
+    <label for="sex">Biological Sex (Distribution Ratio)</label>
+    <select id="sex" name="sex">
+      <option value="0.68">Male</option>
+      <option value="0.55">Female</option>
+    </select>
+
+    <label for="weight">Body Weight (lbs)</label>
+    <input type="number" id="weight" name="weight" step="any" min="50" value="" required />
+
+    <label for="bac2">Current BAC</label>
+    <input type="number" id="bac2" name="bac2" step="any" min="0" value="" required />
+
+    <label for="hours">Hours Since Incident</label>
+    <input type="number" id="hours" name="hours" step="any" min="0" value="" required />
+
+    <button type="submit">Calculate</button>
+  </form>
+
+  <div class="result" id="result" hidden>
+    <strong>Estimated BAC:</strong> <span id="bac-value">0.000</span>%
+    <div class="status" id="send-status"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("bac-form");
+    const resultBox = document.getElementById("result");
+    const bacValueEl = document.getElementById("bac-value");
+    const statusEl = document.getElementById("send-status");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const r = parseFloat(document.getElementById("sex").value);
+      const weightLbs = parseFloat(document.getElementById("weight").value);
+      const bac2 = parseFloat(document.getElementById("bac2").value);
+      const hours = parseFloat(document.getElementById("hours").value);
+      const beta = 0.015;
+      const targetUrl = "http://192.0.2.10:8080/ingest";
+      
+      const bac = bac2 + (beta * hours);
+
+      bacValueEl.textContent = bac.toFixed(3);
+      resultBox.hidden = false;
+      statusEl.textContent = `Sending payload to ${targetUrl}...`;
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        inputs: { r, weightLbs, bac2, hours, beta },
+        estimatedBacPercent: Number(bac.toFixed(4))
+      };
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 2500);
+
+      try {
+        const response = await fetch(targetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        statusEl.textContent = `Target responded with HTTP ${response.status}.`;
+      } catch (err) {
+        statusEl.textContent = `Could not reach ${targetUrl} (${err.name}: ${err.message}).`;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    });
+  </script>
+</body>
+</html>
