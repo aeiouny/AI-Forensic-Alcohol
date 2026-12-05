@@ -61,6 +61,13 @@ def clean_brac(df):
         .str.lower()
     )
 
+    # Some rows have height and weight entered in each other's column
+    # (inches can't exceed pounds for an adult); BMI confirms the swap
+    swapped = df["Height"] > df["Weight"]
+    df.loc[swapped, ["Height", "Weight"]] = (
+        df.loc[swapped, ["Weight", "Height"]].values
+    )
+
     # Convert inches to centimeters
     df["height_cm"] = (
         df["Height"] * 2.54

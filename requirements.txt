@@ -1,0 +1,4 @@
+pandas==3.1.2
+scikit-learn==1.9.1
+joblib
+streamlit==1.68.0
